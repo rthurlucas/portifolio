@@ -17,7 +17,8 @@ export interface Project {
   architecture: string;
   challenges: string[];
   stack: string[];
-  githubUrl: string;
+  /** Ausente quando o repositório é privado. */
+  githubUrl?: string;
   demoUrl?: string;
 }
 
@@ -53,19 +54,4 @@ export interface Certificate {
   period: string;
   /** Link público para consultar o certificado. */
   verifyUrl?: string;
-}
-
-export interface Book {
-  title: string;
-  author: string;
-  cover: string;
-  status: "lendo" | "quero-ler";
-  /** Por que este livro, na minha voz. */
-  note: string;
-}
-
-export interface SetupItem {
-  category: "Sistema" | "Editor" | "Terminal" | "Desenvolvimento";
-  name: string;
-  description: string;
 }

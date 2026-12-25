@@ -54,9 +54,13 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
       </div>
 
       <div className="mt-6 flex gap-2 border-t border-line pt-5">
-        <a href={project.githubUrl} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
-          <Github size={14} /> GitHub
-        </a>
+        {project.githubUrl ? (
+          <a href={project.githubUrl} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline", size: "sm" })}>
+            <Github size={14} /> GitHub
+          </a>
+        ) : (
+          <span className="flex items-center px-4 text-[12px] font-mono text-graphite">Código privado</span>
+        )}
         {project.demoUrl ? (
           <a href={project.demoUrl} target="_blank" rel="noreferrer" className={buttonVariants({ variant: "ghost", size: "sm" })}>
             Acessar projeto <ArrowUpRight size={14} />

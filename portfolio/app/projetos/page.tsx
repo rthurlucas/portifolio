@@ -11,8 +11,8 @@ export default function ProjetosPage() {
     <>
       <PageHeader
         eyebrow="Projetos"
-        title="Projetos de backend"
-        description="Ocorrências escolares, agendamento de aulas e pedidos de cantina. Em cada projeto, explico as regras que precisei implementar e como organizei a solução."
+        title="Projetos"
+        description="Um SaaS para contabilidade, ocorrências escolares, agendamento de aulas e pedidos de cantina. Em cada projeto, explico as regras que precisei implementar e como organizei a solução."
       />
       <section className="mx-auto max-w-content px-6 pb-24">
         <ProjectNavigation active="principais" />

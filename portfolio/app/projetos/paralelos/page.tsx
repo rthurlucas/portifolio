@@ -28,7 +28,7 @@ export default function ProjetosParalelosPage() {
                 <h2 id={project.slug} className="font-display text-2xl font-semibold text-ink">{project.name}</h2>
                 <p className="mt-3 text-base leading-relaxed text-ink">{project.description}</p>
                 <p className="mt-3 text-base leading-relaxed text-graphite">{project.details}</p>
-                {project.pending && <p className="mt-3 text-base leading-relaxed text-ink">[PENDENTE] {project.pending}</p>}
+                {project.pending && <p className="mt-3 text-base leading-relaxed text-ink">Falta: {project.pending}</p>}
                 <p className="mt-4 text-base text-graphite">{project.stack.join(" · ")}</p>
               </div>
               <a

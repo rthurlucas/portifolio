@@ -81,6 +81,10 @@ export default function SobrePage() {
               Reviso o código gerado e as alterações antes de integrá-los aos projetos.
             </p>
             <p>
+              Hoje construo a Artis, um SaaS para escritórios de contabilidade. Defino as regras do produto,
+              divido o trabalho entre os agentes de IA e aprovo o que entra no projeto.
+            </p>
+            <p>
               Estou em busca da minha primeira oportunidade de estágio na área.
             </p>
           </Reveal>

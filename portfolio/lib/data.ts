@@ -1,4 +1,4 @@
-import type { Achievement, Book, Certificate, ParallelProject, Project, SetupItem, Technology, TimelineEntry } from "@/types";
+import type { Achievement, Certificate, ParallelProject, Project, Technology, TimelineEntry } from "@/types";
 
 export const profile = {
   name: "Arthur Lucas",
@@ -17,17 +17,35 @@ export const profile = {
 
 export const projects: Project[] = [
   {
+    slug: "artis",
+    name: "Artis",
+    period: "Dez 2026 – atual",
+    tagline: "Avisos com prazo para escritórios de contabilidade, com a resposta de cada cliente registrada.",
+    description:
+      "Em um escritório pequeno, o contador precisa que cada cliente decida coisas com prazo, e isso se perde no WhatsApp. Na Artis, o contador envia a recomendação, o cliente responde por uma página sem login e o escritório vê quem ainda falta, com histórico. Defini as regras do produto, orquestrei os agentes de IA que escreveram o código e aprovei as entregas.",
+    architecture:
+      "Painel em Next.js com Supabase (PostgreSQL), com os dados de cada escritório isolados por Row Level Security. Cada PR passa por lint, checagem de tipos, build, Semgrep, Gitleaks e npm audit, além da revisão por um agente com Graphify.",
+    challenges: [
+      "A primeira versão só cobrava documentos, e isso era pouco. Mudei a base do produto: o contador recomenda, o cliente aprova e a resposta fica registrada.",
+      "As primeiras telas ficaram infantis para quem é contador. Pedi um desenho minimalista, e a home foi refeita do zero.",
+      "Recusei o primeiro desenho da recomendação. O novo mostra de onde a empresa sai e para onde vai, o motivo escrito pelo contador, o que muda e o prazo.",
+      "No celular, a rolagem da home travava porque a página era recalculada a cada movimento. Pedi a correção com GSAP, e no celular simulado o tempo por quadro caiu de 33,8 ms para 16,7 ms.",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Zod", "GitHub Actions", "Cloudflare Pages"],
+    demoUrl: "https://artis-contabil.pages.dev",
+  },
+  {
     slug: "ocorrencia-escolar",
     name: "Sistema de Ocorrência Escolar",
     period: "Jun 2026",
     tagline: "Registro de ocorrências de alunos, com validação de turma e acesso por perfil.",
     description:
-      "Uma ocorrência precisa estar ligada ao aluno e à turma certos. Neste projeto, a API confere o vínculo e a situação dos cadastros antes de registrar a ocorrência. Também separei as permissões por perfil e mantive um histórico que pode ser consultado por aluno.",
+      "Uma ocorrência precisa estar ligada ao aluno e à turma certos. Neste projeto, a API confere o vínculo e a situação dos cadastros antes de registrar a ocorrência. Também separei as permissões por perfil e mantive o histórico: cancelar uma ocorrência não apaga o registro.",
     architecture:
-      "Separei as regras de negócio do código de HTTP, banco de dados e autenticação. Os testes com ArchUnit verificam essa separação para impedir, por exemplo, que o domínio passe a depender do Spring.",
+      "Separei controllers, persistência, regras de negócio e portas. Os testes com ArchUnit verificam essas fronteiras para impedir, por exemplo, que o domínio passe a depender da persistência.",
     challenges: [
       "Antes de registrar uma ocorrência, os validadores conferem se o aluno está ativo, se a turma está ativa e se o aluno pertence a ela.",
-      "Na matrícula, cada regra tem seu próprio validador. O vínculo só é salvo depois das verificações de aluno, turma e disponibilidade de vaga.",
+      "O vínculo de um aluno a uma turma só é salvo depois de conferir se os dois estão ativos, se o aluno já tem turma e se há vaga.",
       "Cancelar uma ocorrência muda seu status sem apagar o registro, para manter o histórico do aluno.",
       "As mudanças no banco ficam em migrations do Flyway. Os testes de arquitetura também acompanham o código no repositório.",
     ],
@@ -195,6 +213,14 @@ export const timeline: TimelineEntry[] = [
       "Registro de ocorrências por aluno, permissões por perfil e testes para verificar a separação das regras de negócio.",
     kind: "projeto",
   },
+  {
+    title: "Artis",
+    institution: "Projeto próprio",
+    period: "Dez 2026 – atual",
+    description:
+      "SaaS para escritórios de contabilidade: o contador recomenda, o cliente responde e o histórico fica registrado.",
+    kind: "projeto",
+  },
 ];
 
 export const achievements: Achievement[] = [
@@ -270,61 +296,9 @@ export const certificates: Certificate[] = [
 ];
 
 export const stats = [
-  { label: "APIs em destaque", value: String(projects.length) },
+  { label: "Projetos em destaque", value: String(projects.length) },
   { label: "Medalhas em olimpíadas", value: String(achievements.length) },
   { label: "Certificados concluídos", value: String(certificates.length) },
-];
-
-export const books: Book[] = [
-  {
-    title: "Arquitetura Limpa",
-    author: "Robert C. Martin",
-    cover: "/livros/arquitetura-limpa.jpg",
-    status: "lendo",
-    note:
-      "Estou lendo para entender melhor as dependências entre as partes da aplicação e comparar com as escolhas dos meus projetos.",
-  },
-  {
-    title: "Implementando Domain-Driven Design",
-    author: "Vaughn Vernon",
-    cover: "/livros/implementando-ddd.jpg",
-    status: "quero-ler",
-    note:
-      "Quero estudar como organizar o código a partir das regras e dos termos do negócio. É a próxima leitura da lista.",
-  },
-];
-
-export const setup: SetupItem[] = [
-  {
-    category: "Sistema",
-    name: "CachyOS + Niri",
-    description: "Desktop Linux com Wayland. Uso o Niri para organizar as janelas e os atalhos entre os espaços de trabalho.",
-  },
-  {
-    category: "Sistema",
-    name: "Serpantinum",
-    description: "Barra, dock e launcher do desktop, com tema escuro e acesso aos controles da sessão.",
-  },
-  {
-    category: "Terminal",
-    name: "Kitty",
-    description: "Terminal do ambiente, com cores e fontes ajustadas junto do restante do desktop.",
-  },
-  {
-    category: "Terminal",
-    name: "Zsh + Starship",
-    description: "Shell e prompt com aliases e atalhos para os comandos que uso no desenvolvimento.",
-  },
-  {
-    category: "Editor",
-    name: "Neovim",
-    description: "Configuração em Lua com ferramentas Java e controle das versões dos plugins.",
-  },
-  {
-    category: "Desenvolvimento",
-    name: "Ferramentas do desktop",
-    description: "Scripts e atalhos locais para capturas de tela, menus e troca de wallpapers.",
-  },
 ];
 
 export const languages = [
